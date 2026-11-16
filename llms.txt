@@ -1,0 +1,53 @@
+# VR Care India
+
+> VR Care is a hospital operations and management consulting firm led by Afzal Shaikh (25+ years in hospital administration and operations). Services: hospital O&M, operational audits, turnaround, new hospital planning, feasibility and DPR, NABH/JCI readiness. Founder of the Super Dr healthcare platform. Mumbai, India; serves hospitals across India.
+
+Contact: afzal@vrcare.in, +91 93263 30109. Website: https://www.vrcare.in/
+
+## Services
+
+- [Global Healthcare Leaders Circle | Hospital Operations Community](https://www.vrcare.in/global-healthcare-leaders-circle/): Join VR Care's Global Healthcare Leaders Circle — a curated community of hospital operations leaders, administrators, and healthcare executives driving system transformation.
+- [Hospital Digital Transformation, HMIS & AI](https://www.vrcare.in/hospital-digital-transformation-hmis-ai/): Transform hospital operations with integrated HMIS, EMR, AI automation, patient engagement and real-time dashboards. Explore VR Care and Super Dr™.
+- [Hospital Feasibility Study & DPR Consulting](https://www.vrcare.in/hospital-feasibility-study-dpr/): VR Care prepares hospital feasibility studies and Detailed Project Reports (DPR) for new and expanding hospitals — market analysis, financial modelling, and investment viability.
+- [Hospital O&M Pricing & Engagement Models](https://www.vrcare.in/hospital-o-and-m-pricing/): Transparent and flexible hospital O&M engagement models from VR Care. Explore pricing structures aligned to your hospital's size, complexity, and level of operational involvement.
+- [Hospital Operations & Management Audit Services](https://www.vrcare.in/hospital-operational-and-management-audit/): VR Care's hospital operational audit identifies inefficiencies, compliance gaps, and revenue leakages. Get a 360° deep-dive audit with a clear improvement roadmap.
+- [Hospital Operations & Management Consulting](https://www.vrcare.in/hospital-operations-and-management/): VR Care's hospital operations and management consulting helps hospitals run efficiently, profitably, and predictably. Full O&M takeover and structured management services across India.
+- [Hospital Operations & Management in Ranchi](https://www.vrcare.in/hospital-operations-management-ranchi/): VR Care helps Ranchi hospitals manage operations, staffing, billing, TPA and growth. Discuss full hospital management with Afzal Shaikh.
+- [Hospital Training & Capacity Building](https://www.vrcare.in/hospital-training-capacity-building/): Improve hospital staff performance with practical training in leadership, nursing, operations, patient experience, TPA, marketing, SOPs, HMIS and AI.
+- [Hospital Turnaround & Profitability Consulting](https://www.vrcare.in/hospital-turnaround-and-profitability/): VR Care specialises in hospital turnaround consulting — fixing financial losses, operational inefficiencies, and poor patient satisfaction to restore profitability and sustainable growth.
+- [NABH & JCI Accreditation Consulting India](https://www.vrcare.in/nabh-jci-and-international-healthcare-accreditations/): VR Care provides end-to-end NABH and JCI accreditation consulting for Indian hospitals — gap analysis, documentation, audit preparation, and compliance. 98% success rate.
+- [New Hospital Project Planning & Setup Consulting](https://www.vrcare.in/new-hospital-project-planning/): Planning a new hospital in India? VR Care provides end-to-end new hospital project planning — layout, licensing, staffing, SOPs, equipment, and launch readiness consulting.
+
+## Company
+
+- [About VR Care | India's Trusted Hospital Management Consultants](https://www.vrcare.in/about.html): VR Care is led by seasoned healthcare professionals with 20+ years of hospital operations experience. Learn how we help hospitals become system-driven, compliant, and financially predictable.
+- [Afzal Shaikh | Hospital Operations & Turnaround Consultant](https://www.vrcare.in/afzal-shaikh-hospital-operations-consultant/): Meet Afzal Shaikh, hospital operations and turnaround consultant with 25+ years of experience. Explore VR Care services, leadership and Super Dr.
+- [Contact VR Care | Free Hospital Consulting Consultation India](https://www.vrcare.in/contact.html): Contact VR Care for a free consultation on hospital management, NABH accreditation, audit, or operations. Serving hospitals across India — book a call today.
+- [Hospital Management Consulting Services](https://www.vrcare.in/services.html): Explore VR Care's full range of hospital consulting services — NABH & JCI accreditation, operations management, audit, turnaround, feasibility study, project planning, and more.
+
+## Blog
+
+- [ARPOB in Hospitals: Meaning, Formula and How to Improve It](https://www.vrcare.in/blog/arpob-hospital-meaning-formula.html): Learn what ARPOB means in hospitals, how to calculate revenue per occupied bed-day, and how to interpret it alongside occupancy, ALOS and EBITDA.
+- [Full Hospital Management for 30–100 Beds](https://www.vrcare.in/blog/full-hospital-management-30-100-beds.html): Explore full management for 30–100-bed hospitals: scope, staffing, owner control, fees, KPIs and a practical first 90-day plan with VR Care.
+- [Hospital Accounts & Revenue Cycle Management: A Practical Guide](https://www.vrcare.in/blog/hospital-accounts-revenue-cycle-management.html): A practical guide to hospital accounts and revenue cycle management, from patient registration and charge capture to claims, collections and reconciliation.
+- [Hospital CEO Dashboard: KPIs Leaders Should Review](https://www.vrcare.in/blog/hospital-ceo-dashboard-kpis.html): Learn which hospital KPIs a CEO dashboard can track, how often to review them and how to turn performance signals into timely action.
+- [Hospital EBITDA: How to Calculate and Improve Operating Profitability](https://www.vrcare.in/blog/hospital-ebitda-calculation-operating-performance.html): Understand hospital EBITDA, calculate EBITDA margin correctly, identify operating gaps and improve performance without relying on misleading benchmarks.
+- [Hospital Feasibility Study and DPR in India: A Practical Guide](https://www.vrcare.in/blog/hospital-feasibility-study-dpr-india.html): A practical guide to testing hospital demand, services, site, capacity, staffing, costs, delivery risks and operating assumptions before construction or funding.
+- [Hospital KPIs Explained: Occupancy, ALOS and Bed Utilisation](https://www.vrcare.in/blog/hospital-kpis-occupancy-alos-bed-utilisation.html): Understand four important hospital KPIs: bed occupancy, average length of stay, discharge turnaround time and bed utilisation, including how to interpret them.
+- [Hospital Manpower Planning: How to Build a Safe and Sustainable Staffing Model](https://www.vrcare.in/blog/hospital-manpower-planning-staffing-model.html): Learn how to create a hospital manpower plan by mapping services, workload, skill mix, shift coverage, leave relief, recruitment and productivity measures.
+- [Hospital Operations Audit: What to Review and Why](https://www.vrcare.in/blog/hospital-operations-audit-checklist.html): Learn what a hospital operations audit should review, how the assessment works and what a practical action plan should include.
+- [Hospital Planning and Design: A Practical Guide from Feasibility to Commissioning](https://www.vrcare.in/blog/hospital-planning-design-feasibility-commissioning.html): A practical hospital planning and design guide covering feasibility, bed mix, workflows, infrastructure, equipment, digital systems, approvals and commissioning.
+- [Hospital Profitability: Find Revenue Leakage](https://www.vrcare.in/blog/hospital-profitability-revenue-leakage.html): Learn how hospitals can improve profitability by identifying revenue leakage, strengthening billing and collections, and tracking the right performance measures.
+- [Hospital SOPs: How to Create, Implement and Review Them](https://www.vrcare.in/blog/hospital-sop-manual.html): Learn how to create, implement and review hospital SOPs so staff can follow clear, practical processes across departments and shifts.
+- [How to Choose a Hospital Management Company in India](https://www.vrcare.in/blog/how-to-choose-hospital-management-company-india.html): Choose a hospital management company in India with a practical guide to scope, team deployment, references, fees and owner oversight from VR Care.
+- [Hospital Management Insights & Articles](https://www.vrcare.in/blog/): Practical insights on hospital operations, NABH accreditation, audits, turnaround, and feasibility planning from VR Care's healthcare consulting team.
+- [NABH vs NABL: The Difference for Hospitals and Medical Laboratories](https://www.vrcare.in/blog/nabh-vs-nabl-hospital-laboratory-accreditation.html): Learn the difference between NABH hospital accreditation and NABL medical laboratory accreditation, including scope, readiness, documentation and common preparation gaps.
+- [TPA and Insurance Claims in Hospitals: 9 Process Gaps That Delay Collections](https://www.vrcare.in/blog/tpa-insurance-claims-hospital-process.html): Learn how hospitals can reduce avoidable TPA and insurance claim delays through stronger pre-authorisation, documentation, billing, submission and follow-up controls.
+- [What Does a Hospital Management Consultant Do?](https://www.vrcare.in/blog/what-does-a-hospital-management-consultant-do.html): Learn what a hospital management consultant does, when hospitals may need one, what the engagement can include and how to choose the right consulting model.
+- [Why Hospitals Underperform: 7 Operational Gaps to Fix](https://www.vrcare.in/blog/why-hospitals-underperform.html): Discover why hospitals underperform despite strong doctors and infrastructure. Learn how operational gaps, weak coordination and poor performance tracking affect hospital results.
+
+## Legal and resources
+
+- [Brochures](https://www.vrcare.in/brochures.html): Download the VR Care brochure — Transforming Hospitals: O&M and Compliant Systems.
+- [Privacy Policy](https://www.vrcare.in/privacy-policy.html): VR Care India's approach to gathering, utilizing, and protecting information shared by visitors and clients.
+- [Terms & Conditions](https://www.vrcare.in/terms-and-conditions.html): Terms and conditions for using the VR Care India website and engaging our consulting services.
