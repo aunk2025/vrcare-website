@@ -95,14 +95,49 @@ GATE = f"""
 """
 
 
+REQUEST = """
+<!-- Request-a-resource form (hub page only) -->
+<div class="rc-modal" id="rc-request" hidden role="dialog" aria-modal="true" aria-labelledby="rc-request-title">
+  <div class="rc-modal-box">
+    <button class="rc-modal-x" type="button" data-rq-close aria-label="Close">&times;</button>
+    <div data-rq-step="form">
+      <p class="rc-eyebrow">Request a resource</p>
+      <h2 id="rc-request-title">Tell us what you need</h2>
+      <p class="rc-muted">We will review your request and add it to the library.</p>
+      <form id="rc-request-form" novalidate>
+        <label>Name of the document<input name="document" required maxlength="150" placeholder="e.g. Pre-anaesthesia fitness certificate"></label>
+        <label>Department it is used for<input name="department" required maxlength="100" placeholder="e.g. OT / Nursing / Pharmacy"></label>
+        <label>Your name<input name="name" autocomplete="name" required maxlength="80" placeholder="Dr. / Mr. / Ms."></label>
+        <label>Email ID<input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="you@hospital.com"></label>
+        <label>Name of the hospital<input name="hospital" autocomplete="organization" required maxlength="120" placeholder="e.g. Sunrise Hospital, Pune"></label>
+        <input name="company" class="rc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="rc-error" role="alert" hidden></p>
+        <button class="rc-btn rc-btn-full" type="submit">Send request</button>
+        <p class="rc-fine">We use these details only to respond to your request. See our <a href="{PRIVACY}">Privacy Policy</a>.</p>
+      </form>
+    </div>
+    <div data-rq-step="loading" hidden><div class="rc-spinner"></div><p class="rc-muted">Sending&hellip;</p></div>
+    <div data-rq-step="done" hidden>
+      <p class="rc-eyebrow">Thank you</p>
+      <h2>Request received</h2>
+      <p class="rc-muted">We will look at it and write to you at the email you gave.</p>
+      <button type="button" class="rc-btn rc-btn-full" data-rq-close>Close</button>
+    </div>
+  </div>
+</div>
+"""
+
+
 def foot(depth):
     pre = "../" * depth
     _, f = chrome(depth)
     return f"""
 {f}
 {GATE.replace('{PRIVACY}', pre + 'privacy-policy.html')}
+{REQUEST.replace('{PRIVACY}', pre + 'privacy-policy.html') if depth == 1 else ""}
 <script src="{pre}script.js"></script>
 <script src="{pre.replace('../', '', 1) if depth == 2 else ''}assets/resources.js" defer></script>
+<script src="{pre}chatbot.js" defer></script>
 </body>
 </html>
 """
@@ -271,6 +306,10 @@ def build_hub():
   </section>
   {faq_html(HUB["faq"])}
   <section class="rc-soon"><h2>Coming next</h2><ul>{soon_html}</ul></section>
+  <section class="rc-ask">
+    <div><h2>Need a specific resource?</h2><p>If you want any specific form, register, checklist or SOP that is not listed here, let us know and we will add it.</p></div>
+    <button type="button" class="rc-btn" data-open-request>Request a resource</button>
+  </section>
   {legend()}
 </div></div>
 {cta()}

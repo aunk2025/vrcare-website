@@ -8,7 +8,8 @@
 
   // ======= SETTINGS =======
   // Paste your Apps Script Web App URL here (ends with /exec). Leave empty to run in demo mode.
-  var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbxw_KJB8hAGIzBornoSjLV1gArVk5X75UD3gGxKi6kL2LM1_oUgJ86QZthSPVsrDCU/exec";
+  var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbwjacjArlhLYrYffRqGop7jZY3mHXXhnsdgEb0oFul6UUJQqJhENLJYG1sU-uPzJ4cD/exec";
+  window.VRC_ENDPOINT = LEAD_ENDPOINT;
   var REMEMBER_DAYS = 90; // how long a visitor stays "unlocked" on this device
   // ========================
 
@@ -159,4 +160,47 @@
       if (empty) empty.hidden = any;
     });
   }
+})();
+
+/* Request-a-resource form (hub page). Posts {type:"request", ...} to the same Apps Script web app. */
+(function () {
+  "use strict";
+  var box = document.getElementById("rc-request");
+  if (!box) return;
+  var form = document.getElementById("rc-request-form");
+  var err = form.querySelector(".rc-error");
+  function step(n) { box.querySelectorAll("[data-rq-step]").forEach(function (el) { el.hidden = el.getAttribute("data-rq-step") !== n; }); }
+  function openBox() { box.hidden = false; document.body.classList.add("rc-lock"); step("form"); err.hidden = true; form.reset(); setTimeout(function () { form.elements["document"].focus(); }, 30); }
+  function closeBox() { box.hidden = true; document.body.classList.remove("rc-lock"); }
+  function fail(msg) { err.textContent = msg; err.hidden = !msg; }
+
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-open-request]")) { ev.preventDefault(); openBox(); return; }
+    if (ev.target.closest("[data-rq-close]") || ev.target === box) closeBox();
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !box.hidden) closeBox(); });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = form.elements;
+    if (f["company"].value) return; // honeypot
+    var clean = function (v) { return String(v || "").trim().replace(/\s+/g, " "); };
+    var d = { type: "request", document: clean(f["document"].value), department: clean(f["department"].value), name: clean(f["name"].value),
+              email: clean(f["email"].value).toLowerCase(), hospital: clean(f["hospital"].value), page: location.href };
+    if (d.document.length < 2) return fail("Please enter the name of the document.");
+    if (d.department.length < 2) return fail("Please enter the department it is used for.");
+    if (d.name.length < 2) return fail("Please enter your name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return fail("Please enter a valid email ID.");
+    if (d.hospital.length < 2) return fail("Please enter the name of your hospital.");
+    fail(""); step("loading");
+    var endpoint = window.VRC_ENDPOINT;
+    var send = endpoint
+      ? fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) }).then(function (r) { return r.json(); })
+      : Promise.resolve({ ok: true });
+    send.then(function (res) {
+      if (!res || !res.ok) throw new Error("failed");
+      step("done");
+      if (window.gtag) gtag("event", "generate_lead", { resource_title: "request: " + d.document });
+    }).catch(function () { step("form"); fail("Something went wrong. Please try again, or WhatsApp us on +91 93263 30109."); });
+  });
 })();

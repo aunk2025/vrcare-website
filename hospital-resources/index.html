@@ -154,6 +154,10 @@
   </section>
   <section class="rc-faq"><h2>Frequently asked questions</h2><details><summary>What is the VR Care Hospital Resource Centre?</summary><p>It is a free library of ready-to-use hospital documents for India: 173 unbranded forms in categories such as clinical, nursing, consent, registers, NABH readiness, administration, engineering and statutory documentation, plus starter templates, signage, a licence and registration checklist and a pre-opening readiness checklist. They are prepared by VR Care&#x27;s hospital operations team and are available as PDF, Word, Excel or print-ready images.</p></details><details><summary>Are these forms NABH-compliant?</summary><p>They are built around the documentation that NABH assessors usually look for, such as consent, assessment, medication and incident records, and each is tagged Statutory, Accreditation or Recommended. They are reference templates, not a guarantee of accreditation. Adapt them to your hospital&#x27;s policies and review them with your quality team before use.</p></details><details><summary>Which licences and registrations does a hospital need in India?</summary><p>The exact list depends on the state, the size and the services offered. It commonly includes clinical establishment registration, fire NOC, biomedical waste authorisation, pollution control consent, AERB approval for radiology and PCPNDT registration where applicable. The Licence and Registration Checklist in this library lists them with the documents usually needed. Always confirm current rules with your state authority.</p></details><details><summary>Can I edit the forms and add my hospital&#x27;s name and logo?</summary><p>Yes. The 173 forms are print-ready PDFs. The starter templates are mostly available as editable Word files, and the registers as Excel files. Signage boards such as the tariff and services boards are editable Word files too. Add your hospital&#x27;s name, address, numbering and local language before use.</p></details><details><summary>Do I need to pay or register to download?</summary><p>Downloads are free. You enter your name, email ID, city and hospital name once per download so that VR Care can understand who is using the resources and follow up if you ask.</p></details><details><summary>Can VR Care prepare customised, hospital-branded versions?</summary><p>Yes. VR Care prepares hospital-branded forms, numbering, bilingual versions, SOPs and NABH documentation, and helps your team implement them. You can reach the team on WhatsApp at +91 93263 30109 or at info@vrcare.in.</p></details></section>
   <section class="rc-soon"><h2>Coming next</h2><ul><li>SOP Library</li><li>Audit Checklists</li><li>KPI Templates</li><li>HR Formats</li><li>Equipment and Manpower Planning</li><li>State-wise Licensing Guides</li></ul></section>
+  <section class="rc-ask">
+    <div><h2>Need a specific resource?</h2><p>If you want any specific form, register, checklist or SOP that is not listed here, let us know and we will add it.</p></div>
+    <button type="button" class="rc-btn" data-open-request>Request a resource</button>
+  </section>
   <div class="rc-legend"><span>Labels:</span><span class="rc-leg"><span class="rc-tag rc-tag-statutory" title="Required by law or a regulatory authority">Statutory</span><small>Required by law or a regulatory authority</small></span><span class="rc-leg"><span class="rc-tag rc-tag-accreditation" title="Needed to show compliance with the applicable NABH standard">Accreditation</span><small>Needed to show compliance with the applicable NABH standard</small></span><span class="rc-leg"><span class="rc-tag rc-tag-recommended" title="Good operational practice, not expressly mandatory">Recommended</span><small>Good operational practice, not expressly mandatory</small></span></div>
 </div></div>
 
@@ -289,7 +293,39 @@
   </div>
 </div>
 
+
+<!-- Request-a-resource form (hub page only) -->
+<div class="rc-modal" id="rc-request" hidden role="dialog" aria-modal="true" aria-labelledby="rc-request-title">
+  <div class="rc-modal-box">
+    <button class="rc-modal-x" type="button" data-rq-close aria-label="Close">&times;</button>
+    <div data-rq-step="form">
+      <p class="rc-eyebrow">Request a resource</p>
+      <h2 id="rc-request-title">Tell us what you need</h2>
+      <p class="rc-muted">We will review your request and add it to the library.</p>
+      <form id="rc-request-form" novalidate>
+        <label>Name of the document<input name="document" required maxlength="150" placeholder="e.g. Pre-anaesthesia fitness certificate"></label>
+        <label>Department it is used for<input name="department" required maxlength="100" placeholder="e.g. OT / Nursing / Pharmacy"></label>
+        <label>Your name<input name="name" autocomplete="name" required maxlength="80" placeholder="Dr. / Mr. / Ms."></label>
+        <label>Email ID<input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="you@hospital.com"></label>
+        <label>Name of the hospital<input name="hospital" autocomplete="organization" required maxlength="120" placeholder="e.g. Sunrise Hospital, Pune"></label>
+        <input name="company" class="rc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="rc-error" role="alert" hidden></p>
+        <button class="rc-btn rc-btn-full" type="submit">Send request</button>
+        <p class="rc-fine">We use these details only to respond to your request. See our <a href="../privacy-policy.html">Privacy Policy</a>.</p>
+      </form>
+    </div>
+    <div data-rq-step="loading" hidden><div class="rc-spinner"></div><p class="rc-muted">Sending&hellip;</p></div>
+    <div data-rq-step="done" hidden>
+      <p class="rc-eyebrow">Thank you</p>
+      <h2>Request received</h2>
+      <p class="rc-muted">We will look at it and write to you at the email you gave.</p>
+      <button type="button" class="rc-btn rc-btn-full" data-rq-close>Close</button>
+    </div>
+  </div>
+</div>
+
 <script src="../script.js"></script>
 <script src="assets/resources.js" defer></script>
+<script src="../chatbot.js" defer></script>
 </body>
 </html>

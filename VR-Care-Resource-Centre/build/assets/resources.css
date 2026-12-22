@@ -144,3 +144,7 @@ body.rc-lock { overflow: hidden; }
 .rc-sec span { font-size: 14px; font-weight: 500; color: #6b7690; margin-left: 10px; }
 .rc-cat-soon { opacity: .6; cursor: default; border-style: dashed; }
 .rc-cat-soon:hover { transform: none; box-shadow: none; }
+
+.rc-ask { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; background: linear-gradient(135deg, #0b1120, #12304a); color: #fff; border-radius: 16px; padding: 28px 30px; margin-top: 28px; }
+.rc-ask h2 { color: #fff; font-size: 22px; margin-bottom: 6px; }
+.rc-ask p { color: rgba(255,255,255,.8); max-width: 60ch; line-height: 1.6; }

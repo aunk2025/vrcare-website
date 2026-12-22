@@ -14,6 +14,7 @@
  */
 
 var FILES_FOLDER_ID = "";   // Drive folder ID of the uploaded "downloads" folder (the part after /folders/ in its URL)
+var REQUEST_EMAIL = "afzal@vrcare.in";   // gets an email for every "Request a resource" submission
 var NOTIFY_EMAIL = "";      // optional, e.g. "info@vrcare.in": gets an email for each NEW lead (not repeat downloads)
 
 function setup() {
@@ -23,6 +24,8 @@ function setup() {
     leads.appendRow(["Timestamp", "Name", "Email", "City", "Hospital", "Resource ID", "Resource", "Category", "Page", "Referrer", "Returning visitor"]);
     leads.setFrozenRows(1);
   }
+  requestsSheet(ss);
+  chatsSheet(ss);
   var files = ss.getSheetByName("Files") || ss.insertSheet("Files");
   if (files.getLastRow() === 0) {
     files.appendRow(["id", "title", "category", "url"]);
@@ -30,11 +33,89 @@ function setup() {
   }
 }
 
+function requestsSheet(ss) {
+  var sh = ss.getSheetByName("Requests") || ss.insertSheet("Requests");
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(["Timestamp", "Document requested", "Department", "Name", "Email", "Hospital", "Page"]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// "Request a resource" form on the Resource Centre page
+function handleRequest(d) {
+  var doc = String(d.document || "").trim().slice(0, 150);
+  var dept = String(d.department || "").trim().slice(0, 100);
+  var name = String(d.name || "").trim().slice(0, 80);
+  var email = String(d.email || "").trim().toLowerCase().slice(0, 120);
+  var hospital = String(d.hospital || "").trim().slice(0, 120);
+  if (doc.length < 2 || dept.length < 2 || name.length < 2 || hospital.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return json({ ok: false, error: "invalid" });
+  }
+  requestsSheet(SpreadsheetApp.getActiveSpreadsheet()).appendRow([new Date(), safe(doc), safe(dept), safe(name), safe(email), safe(hospital), safe(d.page)]);
+  try {
+    MailApp.sendEmail({
+      to: REQUEST_EMAIL,
+      replyTo: email,
+      subject: "Resource request: " + doc + " (" + hospital + ")",
+      body: "A visitor asked for a resource on the VR Care Resource Centre.\n\n" +
+            "Document: " + doc + "\n" +
+            "Department: " + dept + "\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Hospital: " + hospital + "\n" +
+            "Page: " + (d.page || "") + "\n\n" +
+            "Reply to this email to answer them directly."
+    });
+  } catch (err) { /* the request is already saved in the Requests tab even if mail fails */ }
+  return json({ ok: true });
+}
+
+function chatsSheet(ss) {
+  var sh = ss.getSheetByName("Chats") || ss.insertSheet("Chats");
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(["Timestamp", "Name", "Email", "Phone", "Hospital and city", "Message", "Page"]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// "Talk to our team" form inside the website chatbot
+function handleChat(d) {
+  var name = String(d.name || "").trim().slice(0, 80);
+  var email = String(d.email || "").trim().toLowerCase().slice(0, 120);
+  var phone = String(d.phone || "").trim().slice(0, 25);
+  var hospital = String(d.hospital || "").trim().slice(0, 120);
+  var message = String(d.message || "").trim().slice(0, 600);
+  if (name.length < 2 || hospital.length < 2 || message.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return json({ ok: false, error: "invalid" });
+  }
+  chatsSheet(SpreadsheetApp.getActiveSpreadsheet()).appendRow([new Date(), safe(name), safe(email), safe(phone), safe(hospital), safe(message), safe(d.page)]);
+  try {
+    MailApp.sendEmail({
+      to: REQUEST_EMAIL,
+      replyTo: email,
+      subject: "Website chat enquiry: " + name + " (" + hospital + ")",
+      body: "A visitor left details in the website chatbot.\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Phone: " + (phone || "-") + "\n" +
+            "Hospital and city: " + hospital + "\n" +
+            "Message: " + message + "\n" +
+            "Page: " + (d.page || "") + "\n\n" +
+            "Reply to this email to answer them directly."
+    });
+  } catch (err) { /* the enquiry is already saved in the Chats tab even if mail fails */ }
+  return json({ ok: true });
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
     var d = JSON.parse(e.postData.contents || "{}");
+    if (d.type === "request") return handleRequest(d);
+    if (d.type === "chat") return handleChat(d);
     var name = String(d.name || "").trim().slice(0, 80);
     var email = String(d.email || "").trim().toLowerCase().slice(0, 120);
     var city = String(d.city || "").trim().slice(0, 60);
